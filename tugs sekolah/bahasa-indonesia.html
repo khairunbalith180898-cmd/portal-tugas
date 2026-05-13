@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Bahasa Indonesia - Kelas 2 B</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f7f8; padding: 20px; text-align: center; }
+        .box { background: white; padding: 30px; border-radius: 20px; max-width: 600px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #ff5733; }
+        .tugas-konten { text-align: left; margin-top: 20px; }
+        .btn-back { display: inline-block; margin-top: 20px; padding: 10px 20px; background: #1e5f74; color: white; text-decoration: none; border-radius: 10px; }
+        
+        /* Container untuk menjaga rasio video 16:9 */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h1>📖 Bahasa Indonesia</h1>
+        <p>Halo <strong id="displayNama">Murid</strong>, ini tugasmu hari ini:</p>
+        
+        <div class="tugas-konten">
+            <h3>Topik: Sayangi Lingkungan</h3>
+            <p>1. Tontonlah video tentang menyayangi lingkungan di bawah ini:</p>
+            
+            <div class="video-container">
+                <!-- Perbaikan: Link embed dan atribut allowfullscreen -->
+                <iframe 
+                    src="https://www.youtube.com/embed/Y2UGfkYocfE" 
+                    title="YouTube video player" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <p style="font-size: 0.8rem; text-align: center; margin-bottom: 20px;">
+                *Jika video tidak muncul, <a href="https://www.youtube.com/watch?v=Y2UGfkYocfE" target="_blank">klik di sini untuk menonton langsung di YouTube</a>.
+            </p>
+
+            <p>2. Setelah menonton, tuliskan 3 cara menjaga kebersihan lingkungan di buku tugasmu ya!</p>
+        </div>
+
+        <a href="pilih-tugas.html" class="btn-back">⬅ Kembali Pilih Pelajaran</a>
+    </div>
+
+    <script>
+        // Mengambil nama dari sessionStorage
+        const nama = sessionStorage.getItem('namaSiswa') || "Siswa";
+        document.getElementById('displayNama').innerText = nama;
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Tugas - Kelas 2 B MIN 6 Alor</title>
+    <style>
+        :root {
+            --primary-color: #1e5f74;
+            --accent-color: #ffcc00;
+            --bg-color: #f0f7f8;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .welcome-msg {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .subject-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border-color: var(--primary-color);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .subject-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        /* Warna spesifik untuk tiap kartu agar menarik bagi anak-anak */
+        .bi { border-bottom: 5px solid #ff5733; }
+        .mtk { border-bottom: 5px solid #33ff57; }
+        .pkn { border-bottom: 5px solid #3357ff; }
+        .sbdp { border-bottom: 5px solid #f333ff; }
+        .qh { border-bottom: 5px solid #33fff3; }
+        .aa { border-bottom: 5px solid #ffbd33; }
+        .fiqih { border-bottom: 5px solid #8d33ff; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Pilih Mata Pelajaran</h1>
+        <p class="welcome-msg">Halo, <span id="namaSiswa">Siswa</span>! 👋</p>
+        <p>Silakan pilih tugasmu hari ini:</p>
+    </header>
+
+    <div class="grid-container">
+        <!-- Bahasa Indonesia -->
+        <div class="subject-card bi" onclick="pilihPelajaran('Bahasa Indonesia', 'bahasa-indonesia.html')">
+            <span class="icon">📖</span>
+            <span class="subject-name">Bahasa Indonesia</span>
+        </div>
+
+        <!-- Matematika -->
+        <div class="subject-card mtk" onclick="pilihPelajaran('Matematika', 'matematika.html')">
+            <span class="icon">🔢</span>
+            <span class="subject-name">Matematika</span>
+        </div>
+
+        <!-- PKN -->
+        <div class="subject-card pkn" onclick="pilihPelajaran('PKN', 'pkn.html')">
+            <span class="icon">🇮🇩</span>
+            <span class="subject-name">PKN</span>
+        </div>
+
+        <!-- SBDP -->
+        <div class="subject-card sbdp" onclick="pilihPelajaran('SBDP', 'sbdp.html')">
+            <span class="icon">🎨</span>
+            <span class="subject-name">SBDP</span>
+        </div>
+
+        <!-- Al-Qur'an Hadis -->
+        <div class="subject-card qh" onclick="pilihPelajaran('Al-Qur\'an Hadis', 'alquran-hadis.html')">
+            <span class="icon">🕌</span>
+            <span class="subject-name">Al-Qur'an Hadis</span>
+        </div>
+
+        <!-- Akidah Akhlak -->
+        <div class="subject-card aa" onclick="pilihPelajaran('Akidah Akhlak', 'akidah-akhlak.html')">
+            <span class="icon">🤝</span>
+            <span class="subject-name">Akidah Akhlak</span>
+        </div>
+
+        <!-- Fiqih -->
+        <div class="subject-card fiqih" onclick="pilihPelajaran('Fiqih', 'fiqih.html')">
+            <span class="icon">🕋</span>
+            <span class="subject-name">Fiqih</span>
+        </div>
+    </div>
+
+    <script>
+        // Ambil nama dari login sebelumnya (sessionStorage)
+        const nama = sessionStorage.getItem('namaSiswa');
+        if (nama) {
+            document.getElementById('namaSiswa').innerText = nama;
+        }
+
+        // Fungsi untuk mengarahkan ke halaman pelajaran
+        function pilihPelajaran(mapel, fileHalaman) {
+            alert("Kamu memilih pelajaran: " + mapel);
+            // Pindah ke halaman yang dituju
+            window.location.href = fileHalaman;
+        }
+    </script>
+
+</body>
+</html>

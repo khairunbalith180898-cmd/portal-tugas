@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal Tugas - Kelas 2 B</title>
+    <style>
+        /* CSS untuk tampilan */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e5f74, #133b5c);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #fff;
+        }
+
+        .login-card {
+            background: #ffffff;
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .login-card h2 {
+            margin-bottom: 0.5rem;
+            color: #133b5c;
+        }
+
+        .login-card p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1e5f74;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e5f74;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #133b5c;
+        }
+
+        .footer-text {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Portal Tugas</h2>
+        <p>Kelas 2 B - MIN 6 Alor</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Nama Lengkap Siswa:</label>
+                <input type="text" id="username" placeholder="Masukkan nama Anda..." required>
+            </div>
+            <button type="submit">Masuk ke Portal</button>
+        </form>
+
+        <div class="footer-text">
+            © 2026 MIN 6 Alor - Semangat Belajar!
+        </div>
+    </div>
+
+    <script>
+        // JavaScript untuk logika login sederhana
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('username').value;
+            
+            if (nama.trim() !== "") {
+                // Simpan nama di storage browser agar bisa dipanggil di halaman tugas
+                sessionStorage.setItem('namaSiswa', nama);
+                
+                alert("Selamat datang, " + nama + "!");
+                
+                // Ganti 'tugas.html' dengan nama file halaman tugas Anda nanti
+                 window.location.href = "pilihtugas.html"; 
+                
+                console.log("Login berhasil untuk: " + nama);
+            } else {
+                alert("Mohon masukkan nama Anda terlebih dahulu.");
+            }
+        });
+    </script>
+
+</body>
+</html>
